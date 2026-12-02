@@ -1,7 +1,7 @@
 import subprocess
 import json
 destination = input("Wpisz docelowego hosta: ").strip()
-command = ["out/build/x64-debug/CMakeTarget.exe"]
+command = ["./out/build/x64-debug/network_monitor.exe"]
 
 if destination:
     command.append(destination) 
