@@ -1,31 +1,35 @@
 import subprocess
 import json
-from unittest import result
 destination = input("Wpisz docelowego hosta: ").strip()
 command = ["out/build/x64-debug/CMakeTarget.exe"]
+
 if destination:
-    command.append(destination)
+    command.append(destination) 
 
-    try:
-        stdout = subprocess.PIPE
-        text = True
+try:
+    stdout = subprocess.PIPE
+    text = True
 
-        processes = subprocess.Popen(
-            command,
-            stdout=stdout,
-            text=text
-        )
-        results = []
-        total = 0
-        successful = 0
-        for line in processes.stdout:
-            data = json.loads(line)
-            results.append(data)
-            total +=1
-            if data["ok"]:
-                successful +=1
-        print("Wszystkich pomiarów:", total)
-        print("Udanych pomiarów:", successful)
+    processes = subprocess.Popen(
+        command,
+        stdout=stdout,
+        text=text
+    )#Uruchomienie cpp i przygotowanie na odczyt wyjscia
 
-    except FileNotFoundError:
-        print("Nie znaleziono pliku Cpp")
+    results = []
+    total = 0
+    successful = 0
+
+    for line in processes.stdout:
+        data = json.loads(line)
+        results.append(data) #wczytywanie pomiarow z json
+        total += 1
+
+        if data["ok"]:
+            successful += 1
+
+    print("Wszystkich pomiarów:", total)
+    print("Udanych pomiarów:", successful) 
+
+except FileNotFoundError:
+    print("Nie znaleziono pliku C++") #obsluga wyjatkow
